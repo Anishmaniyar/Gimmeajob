@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { Briefcase, Bell, Search, Settings, User } from 'lucide-react';
+import { Briefcase, Bell, Moon, Search, Settings, Sun, User } from 'lucide-react';
 
 export type NavTab = 'campaign' | 'logs' | 'settings';
 
@@ -17,6 +17,14 @@ const tabs: { id: NavTab; label: string }[] = [
 ];
 
 export function TopNav({ activeTab, onTabChange }: TopNavProps) {
+  const toggleTheme = () => {
+    const root = document.documentElement;
+    const isDark = root.classList.toggle('dark');
+    try {
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    } catch (e) {}
+  };
+
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4">
@@ -56,6 +64,16 @@ export function TopNav({ activeTab, onTabChange }: TopNavProps) {
             className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:text-foreground"
           >
             <Settings className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode"
+            className="relative flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Sun className="h-4 w-4 rotate-0 scale-100 transition-transform duration-300 dark:-rotate-90 dark:scale-0" />
+            <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-transform duration-300 dark:rotate-0 dark:scale-100" />
           </button>
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-violet-400 to-indigo-500 text-xs font-semibold text-white">
             <User className="h-4 w-4" />

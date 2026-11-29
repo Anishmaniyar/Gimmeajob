@@ -4,6 +4,7 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     --background: 0 0% 93%;
     --foreground: 0 0% 10%;
     --card: 0 0% 100%;
@@ -30,6 +31,34 @@
     --success: 142 76% 36%;
     --warning: 38 92% 50%;
   }
+
+  .dark {
+    color-scheme: dark;
+    --background: 0 0% 7%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 68 100% 50%;
+    --primary-foreground: 0 0% 8%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 62%;
+    --accent: 68 100% 50%;
+    --accent-foreground: 0 0% 8%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 68 100% 50%;
+    --panel: 0 0% 14%;
+    --panel-foreground: 0 0% 98%;
+    --surface: 0 0% 12%;
+    --success: 142 69% 45%;
+    --warning: 38 92% 50%;
+  }
 }
 
 @layer base {
@@ -48,5 +77,11 @@
   }
   .shadow-panel {
     box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+  }
+  .dark .shadow-soft {
+    box-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+  }
+  .dark .shadow-panel {
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
   }
 }

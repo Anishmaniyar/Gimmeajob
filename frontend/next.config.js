@@ -14,6 +14,7 @@ if (fs.existsSync(rootEnv)) {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'standalone',
   env: {
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api',
     NEXT_PUBLIC_API_SECRET: process.env.NEXT_PUBLIC_API_SECRET || process.env.API_SECRET || '',

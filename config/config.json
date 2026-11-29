@@ -13,9 +13,9 @@
     "host": "smtp.gmail.com",
     "port": 587,
     "secure": false,
-    "fromName": "Adit Katiyar",
-    "fromEmail": "hello@aditkatiyar.com",
-    "replyTo": "aaditkatiyar@gmail.com"
+    "fromName": "GimmeAJob Test",
+    "fromEmail": "theanishmaniyar@gmail.com",
+    "replyTo": "theanishmaniyar@gmail.com"
   },
   "deliverability": {
     "includeListUnsubscribe": true,
